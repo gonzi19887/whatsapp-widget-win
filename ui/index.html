@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Widget</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" data-drag-handle="true">
+      <div class="brand" data-drag-handle="true">
+        <span class="brand-dot" id="status-dot" aria-hidden="true"></span>
+        <span class="brand-title">WhatsApp</span>
+        <span id="total-unread-pill" class="badge hidden">0</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-label" class="status-text">Connecting...</span>
+        <button id="btn-reconnect" class="icon-btn" type="button" title="Reconnect">↻</button>
+        <button id="btn-logout" class="icon-btn danger" type="button" title="Unlink device">⎋</button>
+        <button id="btn-hide-panel" class="icon-btn close-panel-btn" type="button" title="Hide panel (Esc)">✕</button>
+      </div>
+    </header>
+
+    <section id="qr-view" class="qr-view hidden">
+      <div class="qr-card">
+        <h2>Link WhatsApp</h2>
+        <p class="qr-subtitle">Open WhatsApp on your phone → Linked Devices → Link a Device</p>
+        <div class="qr-frame">
+          <img id="qr-image" alt="WhatsApp QR code" />
+          <div id="qr-placeholder" class="qr-placeholder">Waiting for QR code...</div>
+        </div>
+        <button id="btn-refresh-qr" class="primary-btn" type="button">Refresh QR</button>
+      </div>
+    </section>
+
+    <main id="workspace" class="workspace">
+      <aside id="chats-pane" class="chats-pane">
+        <div class="search-wrap">
+          <input id="chat-search" type="search" placeholder="Search chats..." autocomplete="off" />
+        </div>
+        <div id="chat-list" class="chat-list" role="list"></div>
+      </aside>
+
+      <section id="conversation-view" class="conversation-pane">
+        <div id="empty-state" class="empty-state">
+          <p>Select a chat to view messages, images, and voice notes.</p>
+          <p class="hint">Tip: Press <strong>Ctrl+V</strong> or drag an image into a chat to send it instantly.</p>
+        </div>
+
+        <div id="chat-header" class="chat-header hidden">
+          <button id="btn-back" class="icon-btn back-btn" type="button" title="Back to chats">←</button>
+          <div class="chat-header-meta">
+            <div id="active-chat-name" class="chat-header-name"></div>
+            <div id="active-chat-sub" class="chat-header-sub"></div>
+          </div>
+        </div>
+
+        <div id="messages-list" class="messages-list hidden"></div>
+
+        <div id="drop-overlay" class="drop-overlay hidden">
+          <div class="drop-overlay-box">Drop image to attach</div>
+        </div>
+
+        <div id="staged-image-bar" class="staged-image-bar hidden">
+          <img id="staged-image-preview" class="staged-thumb" alt="Staged image preview" />
+          <div class="staged-meta">
+            <div id="staged-image-name" class="staged-name"></div>
+            <div class="staged-hint">Add an optional caption below and press Enter or Send</div>
+          </div>
+          <button id="btn-clear-staged" class="icon-btn" type="button" title="Remove image">✕</button>
+        </div>
+
+        <form id="composer-form" class="composer hidden">
+          <input id="image-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <button id="btn-pick-image" class="icon-btn" type="button" title="Attach image">🖼</button>
+          <textarea
+            id="composer-input"
+            rows="1"
+            placeholder="Message or Ctrl+V an image..."
+            autocomplete="off"
+          ></textarea>
+          <button id="btn-send" class="send-btn" type="submit" title="Send">➤</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-toolbar">
+      <button id="btn-zoom-image" class="toolbar-btn" type="button">Zoom 100%</button>
+      <button id="btn-copy-image" class="toolbar-btn" type="button">Copy to Clipboard</button>
+      <button id="btn-open-image" class="toolbar-btn" type="button">Open in Viewer</button>
+      <button id="btn-close-lightbox" class="toolbar-btn close-btn" type="button" title="Close (Esc)">✕</button>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" alt="Expanded media" />
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption hidden"></div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="resize-grip" class="resize-grip" title="Drag to resize" aria-hidden="true"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+*.log
+*.exe
+*.ico
+.env
+state/
+auth/
+media/
+store.json
+qr.png
+odd/
